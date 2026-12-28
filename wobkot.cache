@@ -1,19 +1,23 @@
 CACHE MANIFEST
-# v1
-# Generated on 2026-12-23 10:18:29.094181
+# v2-wrgamebox-assets
 
 CACHE:
 assets/wrgamebox-background.webp
 assets/wrgamebox-logo.webp
+assets/wrgamebox-webkit-banner.webp
 cache.html
 index.html
 src/kernel.js
+src/lapse.js
 src/main.js
 src/misc.js
 src/payload/goldhen.bin
 src/payload/nexhen.bin
 src/ps4/afterglow.js
 src/ps4/impl.js
+src/ps4/payload.bin
+src/ps5/impl.js
+src/ps5/relapse.js
 src/thread.js
 src/userland.js
 src/worker.js

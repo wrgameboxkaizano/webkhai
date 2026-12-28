@@ -617,21 +617,7 @@
     .datetime-date { margin-top: 6px; color: #d2d7e1; font-size: 10px; line-height: 1.35; text-transform: capitalize; }
     .terminal-card { grid-area: console; width: 100%; min-width: 0; margin: 0; }
     .terminal-body { min-height: 245px; height: 245px; }
-    body:before { background: linear-gradient(135deg, rgba(4,8,16,.9), rgba(4,6,12,.82)), url("assets/wrgamebox-webkit-banner.png") center/cover no-repeat !important; opacity: .32 !important; }
-    .hero {
-      background: linear-gradient(90deg, rgba(5,8,15,.97) 0%, rgba(5,8,15,.88) 38%, rgba(5,8,15,.28) 100%), url("assets/wrgamebox-webkit-banner.png") center/cover no-repeat;
-      border-color: rgba(255,205,20,.42);
-    }
-    .hero:before { display: none; }
-    .hero:after { background: linear-gradient(90deg, rgba(5,8,15,.22), transparent 78%); }
-    .brand-mark {
-      display: grid; place-items: center;
-      background: linear-gradient(145deg, #142a48, #07101d) !important;
-      border: 1px solid rgba(255,210,26,.55) !important;
-      color: #ffd21a; font-size: 20px !important; font-weight: 1000;
-      box-shadow: 0 0 22px rgba(0,132,255,.22), inset 0 0 15px rgba(255,210,26,.08) !important;
-    }
-    .brand-mark:after { content: "WR"; }
+    /* Legacy PNG artwork overrides removed; use the WebP artwork rules below. */
     @media (max-width: 850px) {
       .shell { grid-template-columns: minmax(0,1fr); grid-template-areas: "head" "hero" "contact" "stats" "console" "foot"; }
       .meta-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
