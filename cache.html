@@ -1,0 +1,21 @@
+<html manifest="wobkot.cache">
+<head>
+<title>WR GAMEBOX · Offline Setup</title>
+<style>
+body{background:radial-gradient(ellipse at 50% 10%,#382900,#080808 65%);color:#fff4c2;font:700 22px Arial,sans-serif;text-align:center;margin:0;overflow:hidden;}
+.info{position:relative;top:39%;padding:20px;color:#ffd21a;text-shadow:0 0 18px #d99b00;}
+</style>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));msgs.innerHTML="WR GAMEBOX · MENYIAPKAN CACHE OFFLINE ... " + Percent + "%"};
+function DisplayCacheProgress(){
+setTimeout(function(){msgs.innerHTML="WR GAMEBOX · CACHE BERHASIL DIPASANG ✔";},2000);
+setTimeout(function(){msgs.innerHTML="TUTUP DAN BUKA KEMBALI BROWSER ...";},3500);
+}
+window.applicationCache.addEventListener("progress",DLProgress,false);window.applicationCache.oncached=function(e){DisplayCacheProgress();};window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+</script>
+</head>
+<body style=overflow:hidden>
+<div id=msgs class=info style='-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";'></div>
+</body>
+</html>
