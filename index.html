@@ -852,4 +852,188 @@
       </div>
 
       <!-- Card 4: Live Date & Time -->
-      <div class="meta-card datetime-card" 
+      <<div class="meta-card datetime-card" aria-label="Current date and time">
+        <div class="meta-head">
+          <div class="meta-title-wrap">
+            <span class="meta-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M16 3v4M8 3v4M3 10h18M12 13v3l2 1"></path>
+              </svg>
+            </span>
+            <span class="meta-label">Tanggal &amp; Waktu</span>
+          </div>
+          <span class="meta-chip is-accent"><span class="chip-dot" aria-hidden="true"></span> LIVE</span>
+        </div>
+        <div class="datetime-values">
+          <div class="datetime-time" id="live-time">--:--:--</div>
+          <div class="datetime-date" id="live-date">Memuat tanggal…</div>
+        </div>
+        <div class="meta-foot" aria-hidden="true">
+          <div class="meta-line"><div class="meta-line-accent" style="width:100%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="terminal-card" aria-label="Runtime console">
+      <div class="terminal-head">
+        <div class="terminal-title">
+          <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="term-log-label">LOG EKSEKUSI</span>
+        </div>
+        <span class="terminal-tag">WR GAMEBOX / SYSTEM</span>
+      </div>
+      <div class="terminal-body">
+        <pre id="console" aria-live="polite"></pre>
+      </div>
+      <div class="terminal-foot">
+        <span class="term-foot-output">● Keluaran Konsol</span>
+        <span class="term-foot-hint">Biarkan halaman ini tetap terbuka saat proses berjalan</span>
+      </div>
+    </section>
+
+    <footer class="footer">Credits: Nathan Fargo, ufm42, nhk, Dr.Yenyen, AlAzif, ArabPixel, synacktiv, cow, idlesauce, jordy, ChendoChap, sonic-iso, SISTRo, m0zz, ItsJokerZz</footer>
+  </main>
+
+  <script>
+  (function () {
+    var payloadSelect = document.getElementById("payload-select");
+    var ratePctNode = document.getElementById("rate-pct");
+    var passCountNode = document.getElementById("pass-count");
+    var failCountNode = document.getElementById("fail-count");
+    var rateBarFillNode = document.getElementById("rate-bar-fill");
+    var rateFailFillNode = document.getElementById("rate-fail-fill");
+    var resetStatsBtn = document.getElementById("reset-stats-btn");
+    var consoleNode = document.getElementById("console");
+
+    var STATS_KEY = "wobkot_stats";
+    var stats = { success: 0, fail: 0 };
+    var PAYLOAD_PATHS = {
+      goldhen: "src/payload/goldhen.bin",
+      nexhen: "src/payload/nexhen.bin"
+    };
+
+    function dict() {
+      return {
+        defaultSuccessMsg: "Exploit berhasil",
+        defaultFailMsg: "Exploit gagal",
+        resetStatsMsg: "Statistik sukses dan gagal diatur ulang"
+      };
+    }
+
+    function loadStats() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(STATS_KEY) || "null");
+        if (saved && typeof saved.success === "number" && typeof saved.fail === "number") {
+          stats.success = Math.max(0, Math.floor(saved.success));
+          stats.fail = Math.max(0, Math.floor(saved.fail));
+        }
+      } catch (e) {}
+    }
+
+    function saveStats() {
+      try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {}
+    }
+
+    function ratePct() {
+      var total = stats.success + stats.fail;
+      return total ? Number(((stats.success / total) * 100).toFixed(1)) : 0;
+    }
+
+    function renderStats() {
+      var total = stats.success + stats.fail;
+      var r = ratePct();
+      var failPct = total ? Number(((stats.fail / total) * 100).toFixed(1)) : 0;
+
+      if (passCountNode) passCountNode.textContent = String(stats.success);
+      if (failCountNode) failCountNode.textContent = String(stats.fail);
+      if (ratePctNode) {
+        ratePctNode.textContent = r.toFixed(1) + "%";
+        ratePctNode.style.color = total > 0 ? "var(--accent)" : "var(--text)";
+      }
+      if (rateBarFillNode) rateBarFillNode.style.width = r + "%";
+      if (rateFailFillNode) rateFailFillNode.style.width = failPct + "%";
+    }
+
+    function logLine(tag, text) {
+      if (!consoleNode) return;
+      var d = new Date();
+      var pad = function (n) { return String(n).padStart(2, "0"); };
+      var stamp = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      var cur = consoleNode.textContent || "";
+      var sep = cur.length > 0 && !cur.endsWith("\n") ? "\n" : "";
+      consoleNode.textContent = cur + sep + "[" + stamp + "] " + tag + " " + text + " (" + ratePct().toFixed(1) + "%)";
+      consoleNode.scrollTop = consoleNode.scrollHeight;
+    }
+
+    function record(type, msg) {
+      if (type === "pass") { stats.success += 1; saveStats(); renderStats(); logLine("[SUCCESS]", msg || dict().defaultSuccessMsg); }
+      else if (type === "fail") { stats.fail += 1; saveStats(); renderStats(); logLine("[FAILED]", msg || dict().defaultFailMsg); }
+      else { stats.success = 0; stats.fail = 0; saveStats(); renderStats(); logLine("[RESET]", msg || dict().resetStatsMsg); }
+      return { success: stats.success, fail: stats.fail, rate: ratePct() };
+    }
+
+    window.wobkotExploitSuccess = function (m) { return record("pass", m); };
+    window.wobkotExploitFail = function (m) { return record("fail", m); };
+    window.wobkotAtur UlangStats = function (m) { return record("reset", m); };
+
+    if (resetStatsBtn) {
+      resetStatsBtn.addEventListener("click", function () { window.wobkotAtur UlangStats(); });
+    }
+
+    function currentPayload() {
+      var v = payloadSelect ? payloadSelect.value : "goldhen";
+      return PAYLOAD_PATHS[v] ? v : "goldhen";
+    }
+
+    function setPayload(key, persist) {
+      var k = PAYLOAD_PATHS[key] ? key : "goldhen";
+      if (payloadSelect) payloadSelect.value = k;
+      window.wobkotPayload = k;
+      window.wobkotPayloadPath = PAYLOAD_PATHS[k];
+      if (persist !== false) {
+        try { localStorage.setItem("wobkot_payload", k); } catch (e) {}
+      }
+    }
+
+    window.getSelectedPayloadPath = function () { return PAYLOAD_PATHS[currentPayload()]; };
+
+    if (payloadSelect) {
+      payloadSelect.addEventListener("change", function () { setPayload(this.value, true); });
+    }
+
+
+    loadStats();
+    try { setPayload(localStorage.getItem("wobkot_payload") || "goldhen", false); } catch (e) { setPayload("goldhen", false); }
+
+    renderStats();
+  })();
+  </script>
+
+  <script>
+  (function () {
+    var timeNode = document.getElementById("live-time");
+    var dateNode = document.getElementById("live-date");
+    if (!timeNode || !dateNode) return;
+    function updateClock() {
+      var now = new Date();
+      try {
+        timeNode.textContent = new Intl.DateTimeFormat("id-ID", {
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        }).format(now);
+        dateNode.textContent = new Intl.DateTimeFormat("id-ID", {
+          weekday: "long", day: "2-digit", month: "long", year: "numeric"
+        }).format(now);
+      } catch (e) {
+        timeNode.textContent = now.toLocaleTimeString();
+        dateNode.textContent = now.toLocaleDateString();
+      }
+    }
+    updateClock();
+    window.setInterval(updateClock, 1000);
+  })();
+  </script>
+
+</body>
+</html>
+ 
