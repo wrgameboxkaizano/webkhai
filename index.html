@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -452,7 +452,7 @@
     .contact-link.whatsapp svg{color:#55df83;} .contact-link.instagram svg{color:#ffca35;}
     .contact-note{color:#a79c7d;font-size:11px;font-weight:650;}
     @media(max-width:900px){.topbar{align-items:flex-start}.top-controls{width:100%}.meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-    @media(max-width:640px){.contact-bar{padding:12px;align-items:flex-start}.contact-links{width:100%;display:grid;grid-template-columns:1fr}.contact-link{width:100%;font-size:12px}.contact-note{font-size:9px}body{padding:12px 10px 24px}.topbar{padding:12px;margin-bottom:14px}.brand-mark{width:52px;height:52px}.brand-name{font-size:16px}.top-controls{gap:7px}.control-picker{padding:5px 7px}.control-picker label{font-size:9px}.control-select{max-width:130px;font-size:11px}.top-status{font-size:10px}.hero{padding:25px 19px;border-radius:18px}.hero .intro{font-size:12px}.meta-grid{grid-template-columns:1fr;gap:10px}.meta-card{padding:14px 15px}.terminal-card{border-radius:15px}.terminal-head{padding:0 12px}.terminal-foot{padding:9px 12px;font-size:8px}.footer{font-size:9px}}
+        @media(max-width:640px){.contact-bar{padding:12px;align-items:flex-start}.contact-links{width:100%;display:grid;grid-template-columns:1fr}.contact-link{width:100%;font-size:12px}.contact-note{font-size:9px}body{padding:12px 10px 24px}.topbar{padding:12px;margin-bottom:14px}.brand-mark{width:52px;height:52px}.brand-name{font-size:16px}.top-controls{gap:7px}.control-picker{padding:5px 7px}.control-picker label{font-size:9px}.control-select{max-width:130px;font-size:11px}.top-status{font-size:10px}.hero{padding:25px 19px;border-radius:18px}.hero .intro{font-size:12px}.meta-grid{grid-template-columns:1fr;gap:10px}.meta-card{padding:14px 15px}.terminal-card{border-radius:15px}.terminal-head{padding:0 12px}.terminal-foot{padding:9px 12px;font-size:8px}.footer{font-size:9px}}
 
   
     /* ===== VERSION 03 / WR GAMEBOX ARCADE ARENA ===== */
@@ -470,8 +470,8 @@
         radial-gradient(ellipse at 90% 85%,rgba(255,177,0,.10),transparent 38%),
         #07090e;
     }
-    /* Explicitly remove the old full-page artwork background */
-    body:before { background:linear-gradient(135deg,#080b12,#050609) !important; opacity:1 !important; }
+    /* Latar belakang utama: gambar WR bila tersedia, tetap tampil dengan gradasi bila gambar belum ada. */
+    body:before { background:linear-gradient(115deg,rgba(3,7,15,.78),rgba(3,7,15,.52) 55%,rgba(3,7,15,.76)),url("assets/wrgamebox-background.webp") center/cover no-repeat !important; opacity:1 !important; }
     body:after { opacity:.45; }
     .shell {
       width:min(1220px,100%);
@@ -502,7 +502,7 @@
       z-index:-1;
       top:0; right:0; bottom:0;
       width:100%;
-      background-image:url("assets/wrgamebox-webkit-banner.png");
+      background-image:url("assets/wrgamebox-webkit-banner.webp");
       background-size:cover;
       background-position:center;
       background-repeat:no-repeat;
@@ -617,21 +617,7 @@
     .datetime-date { margin-top: 6px; color: #d2d7e1; font-size: 10px; line-height: 1.35; text-transform: capitalize; }
     .terminal-card { grid-area: console; width: 100%; min-width: 0; margin: 0; }
     .terminal-body { min-height: 245px; height: 245px; }
-    body:before { background: linear-gradient(135deg, rgba(4,8,16,.9), rgba(4,6,12,.82)), url("assets/wrgamebox-webkit-banner.png") center/cover no-repeat !important; opacity: .32 !important; }
-    .hero {
-      background: linear-gradient(90deg, rgba(5,8,15,.97) 0%, rgba(5,8,15,.88) 38%, rgba(5,8,15,.28) 100%), url("assets/wrgamebox-webkit-banner.png") center/cover no-repeat;
-      border-color: rgba(255,205,20,.42);
-    }
-    .hero:before { display: none; }
-    .hero:after { background: linear-gradient(90deg, rgba(5,8,15,.22), transparent 78%); }
-    .brand-mark {
-      display: grid; place-items: center;
-      background: linear-gradient(145deg, #142a48, #07101d) !important;
-      border: 1px solid rgba(255,210,26,.55) !important;
-      color: #ffd21a; font-size: 20px !important; font-weight: 1000;
-      box-shadow: 0 0 22px rgba(0,132,255,.22), inset 0 0 15px rgba(255,210,26,.08) !important;
-    }
-    .brand-mark:after { content: "WR"; }
+    /* Legacy PNG artwork overrides removed; use the WebP artwork rules below. */
     @media (max-width: 850px) {
       .shell { grid-template-columns: minmax(0,1fr); grid-template-areas: "head" "hero" "contact" "stats" "console" "foot"; }
       .meta-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
@@ -650,362 +636,53 @@
     }
 
 
-    /* ===== FINAL ARTWORK MAPPING: USER ASSETS FOLDER ===== */
+    /* ===== WR GAMEBOX ARTWORK: BACKGROUND + BANNER ===== */
     body:before {
-      content:"";
-      position:fixed;
-      inset:0;
-      z-index:-2;
-      pointer-events:none;
+      content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
       background:
-        linear-gradient(110deg,rgba(3,7,15,.72),rgba(3,7,15,.50) 55%,rgba(3,7,15,.68)),
+        radial-gradient(ellipse at 12% 8%,rgba(0,132,255,.22),transparent 38%),
+        radial-gradient(ellipse at 88% 88%,rgba(255,190,0,.13),transparent 38%),
+        linear-gradient(115deg,rgba(3,7,15,.78),rgba(3,7,15,.52) 55%,rgba(3,7,15,.76)),
         url("assets/wrgamebox-background.webp") center center / cover no-repeat !important;
       opacity:1 !important;
     }
     body:after {
-      background:
-        radial-gradient(ellipse at 12% 5%,rgba(0,132,255,.14),transparent 42%),
-        linear-gradient(180deg,rgba(3,6,12,.04),rgba(3,6,12,.56)) !important;
+      background:radial-gradient(ellipse at 12% 5%,rgba(0,132,255,.13),transparent 42%),
+        linear-gradient(180deg,rgba(3,6,12,.02),rgba(3,6,12,.48)) !important;
       opacity:1 !important;
     }
     .brand-mark {
-      width:62px !important;
-      height:62px !important;
-      flex:0 0 62px !important;
-      border:0 !important;
-      border-radius:12px !important;
-      background: url("assets/wrgamebox-logo.webp") center / contain no-repeat !important;
+      width:62px !important; height:62px !important; flex:0 0 62px !important;
+      border:1px solid rgba(255,205,26,.35) !important; border-radius:12px !important;
+      background:linear-gradient(145deg,#17243a,#080d18) url("assets/wrgamebox-logo.webp") center / contain no-repeat !important;
       box-shadow:0 0 22px rgba(0,132,255,.24) !important;
-      font-size:0 !important;
-      color:transparent !important;
     }
-    .brand-mark:after { content:none !important; }
     .hero {
+      min-height:320px !important;
       background:
-        linear-gradient(90deg,rgba(4,8,16,.96) 0%,rgba(4,8,16,.80) 34%,rgba(4,8,16,.16) 100%),
-        url("assets/wrgamebox-webkit-banner.png") center / cover no-repeat !important;
-      border-color:rgba(64,151,255,.42) !important;
-      box-shadow:0 20px 55px #000a, inset 4px 0 #ffd21a !important;
+        linear-gradient(90deg,rgba(4,8,16,.94) 0%,rgba(4,8,16,.76) 43%,rgba(4,8,16,.28) 100%),
+        url("assets/wrgamebox-webkit-banner.webp") center / cover no-repeat,
+        radial-gradient(ellipse at 78% 40%,rgba(0,132,255,.34),transparent 42%),
+        linear-gradient(135deg,#101c30,#070a11) !important;
+      border-color:rgba(255,205,26,.42) !important;
+      box-shadow:0 20px 55px #000a,inset 4px 0 #ffd21a !important;
     }
     .hero:before { display:none !important; }
     .hero:after {
-      background:linear-gradient(90deg,rgba(4,8,16,.12),transparent 78%) !important;
+      background:linear-gradient(90deg,rgba(4,8,16,.16),transparent 82%) !important;
     }
+    .hero .eyebrow {text-shadow:0 2px 12px #000;}
+    .hero h1,.hero .intro {text-shadow:0 3px 18px #000;}
     @media(max-width:620px) {
       .brand-mark {width:50px !important;height:50px !important;flex-basis:50px !important;}
-      .hero {
+      .hero {min-height:270px !important;padding:24px 17px !important;
         background:
-          linear-gradient(90deg,rgba(4,8,16,.94),rgba(4,8,16,.70) 58%,rgba(4,8,16,.28)),
-          url("assets/wrgamebox-webkit-banner.png") 62% center / cover no-repeat !important;
-      }
+          linear-gradient(90deg,rgba(4,8,16,.95),rgba(4,8,16,.78) 58%,rgba(4,8,16,.42)),
+          url("assets/wrgamebox-webkit-banner.webp") 62% center / cover no-repeat,
+          radial-gradient(ellipse at 78% 40%,rgba(0,132,255,.30),transparent 42%),
+          linear-gradient(135deg,#101c30,#070a11) !important;}
     }
 
-  
-    /* =========================================================
-       WR GAMEBOX — FINAL VISUAL LAYER
-       Keeps the original WebKit / exploit scripts untouched.
-       ========================================================= */
-    :root {
-      --bg:#070707;
-      --bg-glow-1:rgba(255,190,0,.18);
-      --bg-glow-2:rgba(255,210,26,.09);
-      --accent:#ffd21a;
-      --accent-bg:rgba(255,210,26,.10);
-      --accent-border:rgba(255,210,26,.42);
-      --accent-glow:rgba(255,190,0,.20);
-      --panel:rgba(9,10,13,.88);
-      --panel-2:rgba(12,13,16,.78);
-      --line:rgba(255,210,26,.17);
-      --muted:#aaa18a;
-      --text:#fff9e8;
-      --text-soft:#c1b99f;
-      --status-dot:#ffd21a;
-      --term-bg:rgba(3,4,6,.96);
-      --term-head:rgba(24,21,12,.94);
-      --term-body:linear-gradient(145deg,rgba(8,8,8,.88),rgba(2,2,3,.98));
-      --term-text:#eee5c9;
-    }
-    html { background:#070707; }
-    body {
-      position:relative;
-      isolation:isolate;
-      min-height:100vh;
-      padding:24px 20px 30px;
-      background:#070707 !important;
-      color:var(--text);
-    }
-    body:before {
-      content:"";
-      position:fixed;
-      inset:0;
-      z-index:-2;
-      pointer-events:none;
-      background:
-        linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.64) 52%,rgba(0,0,0,.84)),
-        url("assets/wrgamebox-background.webp") center center / cover no-repeat;
-      opacity:1 !important;
-    }
-    body:after {
-      content:"";
-      position:fixed;
-      inset:0;
-      z-index:-1;
-      pointer-events:none;
-      background:
-        radial-gradient(ellipse at 50% 0%,rgba(255,194,0,.16),transparent 48%),
-        linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.66));
-    }
-    .shell {
-      width:min(1180px,100%);
-      margin:0 auto;
-      display:flex;
-      flex-direction:column;
-      gap:0;
-    }
-    .topbar {
-      padding:14px 17px;
-      margin:0 0 17px;
-      border:1px solid rgba(255,210,26,.27);
-      border-radius:16px;
-      background:rgba(5,6,8,.88);
-      box-shadow:0 14px 44px rgba(0,0,0,.42);
-      backdrop-filter:blur(14px);
-    }
-    .brand { gap:13px; }
-    .brand-mark {
-      width:58px !important;
-      height:58px !important;
-      flex:0 0 58px !important;
-      border:0 !important;
-      border-radius:10px !important;
-      background:url("assets/wrgamebox-logo.webp") center / contain no-repeat !important;
-      box-shadow:0 0 24px rgba(255,190,0,.17) !important;
-      color:transparent !important;
-      font-size:0 !important;
-    }
-    .brand-mark:after { content:none !important; }
-    .brand-name {
-      color:#fff;
-      font-size:19px;
-      font-weight:950;
-      letter-spacing:.12em;
-      text-shadow:0 2px 16px #000;
-    }
-    .brand-sub {
-      color:#ffd21a;
-      font-size:9px;
-      font-weight:800;
-      letter-spacing:.16em;
-    }
-    .control-picker,.top-status {
-      border:1px solid rgba(255,210,26,.22);
-      border-radius:9px;
-      background:rgba(0,0,0,.55);
-    }
-    .control-select {
-      border-radius:6px;
-      border-color:rgba(255,210,26,.22);
-      background:#111;
-    }
-    .dot { background:#ffd21a; box-shadow:0 0 12px #ffd21a; }
-    .hero {
-      position:relative;
-      isolation:isolate;
-      overflow:hidden;
-      min-height:230px;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      padding:38px 40px;
-      margin:0 0 16px;
-      border:1px solid rgba(255,205,20,.45);
-      border-radius:19px;
-      background:
-        linear-gradient(90deg,rgba(3,3,4,.94) 0%,rgba(3,3,4,.78) 43%,rgba(3,3,4,.20) 100%),
-        url("assets/wrgamebox-webkit-banner.png") center / cover no-repeat;
-      box-shadow:0 22px 65px rgba(0,0,0,.48),0 0 36px rgba(255,190,0,.08);
-    }
-    .hero:before,.hero:after { pointer-events:none; }
-    .hero:before { display:none !important; }
-    .hero:after {
-      content:"WR";
-      position:absolute;
-      z-index:-1;
-      inset:auto 3% -42% auto;
-      width:auto;
-      height:auto;
-      color:rgba(255,210,26,.07);
-      font-size:clamp(150px,25vw,300px);
-      font-weight:1000;
-      line-height:1;
-      letter-spacing:-.1em;
-      background:none !important;
-    }
-    .eyebrow {
-      color:#ffd21a;
-      font-size:10px;
-      letter-spacing:.22em;
-      font-weight:850;
-    }
-    h1 {
-      max-width:700px;
-      margin:12px 0 10px;
-      color:#fff;
-      font-size:clamp(32px,5vw,54px);
-      font-weight:950;
-      letter-spacing:-.045em;
-      text-shadow:0 4px 22px #000;
-    }
-    h1 span { color:#ffd21a; }
-    .intro {
-      max-width:590px;
-      color:#e0d8c4;
-      font-size:13px;
-      line-height:1.75;
-      text-shadow:0 2px 10px #000;
-    }
-    .contact-bar {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:16px;
-      padding:14px 17px;
-      margin:0 0 16px;
-      border:1px solid rgba(255,210,26,.24);
-      border-radius:13px;
-      background:rgba(5,6,8,.86);
-      box-shadow:0 12px 35px rgba(0,0,0,.32);
-    }
-    .contact-caption {
-      margin:0 0 9px;
-      color:#ffd21a;
-      font-size:10px;
-      font-weight:850;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-    }
-    .contact-links { display:flex;flex-wrap:wrap;gap:8px; }
-    .contact-link {
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:9px 12px;
-      border:1px solid rgba(255,210,26,.25);
-      border-radius:8px;
-      color:#fff4cf;
-      background:rgba(255,210,26,.07);
-      font-size:11px;
-      font-weight:750;
-      text-decoration:none;
-    }
-    .contact-link:hover {
-      border-color:#ffd21a;
-      background:rgba(255,210,26,.14);
-    }
-    .contact-note {
-      color:#9e967f;
-      font-size:9px;
-      font-weight:800;
-      letter-spacing:.13em;
-      text-align:right;
-    }
-    .meta-grid {
-      grid-template-columns:repeat(4,minmax(0,1fr));
-      gap:11px;
-      margin:0 0 16px;
-    }
-    .meta-card {
-      min-width:0;
-      padding:15px;
-      border:1px solid rgba(255,210,26,.20);
-      border-radius:13px;
-      background:linear-gradient(145deg,rgba(13,13,14,.94),rgba(5,6,8,.88));
-      box-shadow:0 12px 32px rgba(0,0,0,.27);
-      backdrop-filter:blur(12px);
-    }
-    .meta-card:hover {
-      border-color:rgba(255,210,26,.52);
-      box-shadow:0 14px 34px rgba(0,0,0,.38),0 0 20px rgba(255,190,0,.07);
-    }
-    .meta-icon {
-      color:#ffd21a;
-      border-color:rgba(255,210,26,.35);
-      background:rgba(255,210,26,.09);
-    }
-    .meta-label { color:#aaa18a; }
-    .meta-value,.rate-pct { color:#fff9e8; }
-    .meta-chip {
-      border-color:rgba(255,210,26,.20);
-      color:#d5c9a7;
-      background:rgba(0,0,0,.34);
-    }
-    .meta-chip.is-accent {
-      color:#ffd21a;
-      border-color:rgba(255,210,26,.36);
-      background:rgba(255,210,26,.08);
-    }
-    .terminal-card {
-      border:1px solid rgba(255,210,26,.35);
-      border-radius:14px;
-      background:rgba(2,3,4,.95);
-      box-shadow:0 20px 60px rgba(0,0,0,.43);
-    }
-    .terminal-head {
-      background:linear-gradient(90deg,rgba(42,32,5,.68),rgba(12,12,12,.92));
-      border-bottom:1px solid rgba(255,210,26,.17);
-    }
-    .term-log-label,.terminal-tag,.term-foot-output,.term-foot-hint {
-      color:#ffd21a;
-    }
-    .terminal-body { background:linear-gradient(145deg,rgba(8,8,8,.94),rgba(1,2,3,.98)); }
-    #console { color:#eee5c9; }
-    .terminal-foot { border-top:1px solid rgba(255,210,26,.16); }
-    .footer {
-      margin-top:14px;
-      padding:12px 4px;
-      color:#958d78;
-      font-size:9px;
-      text-align:center;
-    }
-    @media(max-width:850px) {
-      body { padding:14px 12px 22px; }
-      .meta-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .hero { min-height:205px;padding:30px 25px; }
-      .contact-bar { align-items:flex-start; }
-    }
-    @media(max-width:620px) {
-      body { padding:9px 8px 18px; }
-      .topbar { padding:11px;gap:12px; }
-      .brand-mark { width:49px !important;height:49px !important;flex-basis:49px !important; }
-      .brand-name { font-size:16px; }
-      .brand-sub { font-size:8px;letter-spacing:.1em; }
-      .top-controls { width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; }
-      .control-picker { min-width:0;justify-content:space-between;padding:5px 7px; }
-      .control-picker label { font-size:9px; }
-      .control-select { max-width:125px;font-size:10px; }
-      .top-status { grid-column:1/-1;justify-content:center; }
-      .hero {
-        min-height:190px;
-        padding:25px 18px;
-        background:
-          linear-gradient(90deg,rgba(3,3,4,.94),rgba(3,3,4,.72) 62%,rgba(3,3,4,.34)),
-          url("assets/wrgamebox-webkit-banner.png") 62% center / cover no-repeat;
-      }
-      h1 { font-size:clamp(29px,8vw,40px); }
-      .intro { font-size:12px; }
-      .contact-bar { display:block;padding:13px; }
-      .contact-links { display:grid;grid-template-columns:1fr; }
-      .contact-link { width:100%;font-size:11px; }
-      .contact-note { margin-top:11px;text-align:left; }
-      .meta-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
-      .meta-card { padding:11px; }
-      .meta-body { flex-wrap:wrap; }
-      .meta-value { font-size:16px; }
-      .rate-pills { gap:4px;font-size:9px; }
-      .terminal-head { padding:0 11px; }
-      .terminal-foot { padding:8px 11px; }
-      #console { padding:9px 10px;font-size:10px; }
-    }
 
   </style>
   <!-- Main Project -->
@@ -1036,19 +713,6 @@
           <select id="payload-select" class="control-select" aria-label="Select Payload / Pilih Payload">
             <option value="goldhen" selected>GoldHEN</option>
             <option value="nexhen">nexHEN</option>
-          </select>
-        </div>
-
-        <div class="control-picker">
-          <label for="theme-select" data-i18n="themeLabel">Theme</label>
-          <select id="theme-select" class="control-select" aria-label="Select Theme / Pilih Tema"></select>
-        </div>
-
-        <div class="control-picker">
-          <label for="lang-select" data-i18n="langLabel">Lang</label>
-          <select id="lang-select" class="control-select" aria-label="Select Language / Pilih Bahasa">
-            <option value="en">EN · English</option>
-            <option value="id">ID · Indonesia</option>
           </select>
         </div>
 
@@ -1279,7 +943,7 @@
       }
     };
 
-    var currentLang = "en";
+    var currentLang = "id";
 
     function resolveLang(lang) {
       return I18N[lang] ? lang : "en";
@@ -1319,102 +983,7 @@
   })();
   </script>
 
-  <script>
-  (function () {
-    var THEME_KEY = "wrgamebox_theme";
-    var themeSelect = document.getElementById("theme-select");
-    var metaThemeColor = document.querySelector('meta[name="theme-color"]');
 
-    var PALETTES = [
-      ["1", "Default", "#080d18", "rgba(49,108,190,.22)", "rgba(34,211,196,.12)", "rgba(17,26,43,.82)", "rgba(12,20,35,.62)", "rgba(148,163,184,.15)", "#8290a8", "#e8eef9", "#93a1b8", "#ffd21a", "rgba(8,8,8,.96)", "rgba(20,31,50,.72)", "#c6d2e4"],
-      ["2", "Linear Indigo", "#090a10", "rgba(99,102,241,.19)", "rgba(129,140,248,.10)", "rgba(17,19,32,.86)", "rgba(12,14,24,.70)", "rgba(99,102,241,.15)", "#8890ab", "#f1f3fa", "#b7bed6", "#6366f1", "rgba(7,8,14,.95)", "rgba(22,25,42,.80)", "#d1d6ea"],
-      ["3", "Catppuccin Mauve", "#11111b", "rgba(203,166,247,.17)", "rgba(137,180,250,.11)", "rgba(30,30,46,.86)", "rgba(24,24,37,.72)", "rgba(203,166,247,.15)", "#9399b2", "#cdd6f4", "#bac2de", "#cba6f7", "rgba(15,15,24,.95)", "rgba(36,36,54,.82)", "#cdd6f4"],
-      ["4", "Tokyo Night Blue", "#16161e", "rgba(122,162,247,.18)", "rgba(187,154,247,.11)", "rgba(26,27,38,.86)", "rgba(22,22,30,.72)", "rgba(122,162,247,.15)", "#787c99", "#c0caf5", "#a9b1d6", "#7aa2f7", "rgba(19,20,28,.95)", "rgba(31,35,53,.82)", "#c0caf5"],
-      ["5", "Nord Frost", "#2e3440", "rgba(136,192,208,.18)", "rgba(129,161,193,.12)", "rgba(59,66,82,.86)", "rgba(46,52,64,.72)", "rgba(136,192,208,.15)", "#8d99ae", "#eceff4", "#d8dee9", "#88c0d0", "rgba(36,41,51,.95)", "rgba(67,76,94,.82)", "#e5e9f0"],
-      ["6", "Tailwind Emerald", "#07100c", "rgba(52,211,153,.17)", "rgba(20,184,166,.10)", "rgba(13,27,21,.86)", "rgba(9,19,15,.70)", "rgba(52,211,153,.15)", "#7d968b", "#ecfdf5", "#b4d3c5", "#34d399", "rgba(6,13,10,.95)", "rgba(17,35,27,.80)", "#c9e3d7"],
-      ["7", "Rose Pine", "#191724", "rgba(235,188,186,.16)", "rgba(196,167,231,.11)", "rgba(31,29,46,.86)", "rgba(25,23,36,.72)", "rgba(235,188,186,.15)", "#908caa", "#e0def4", "#c4c0e0", "#ebbcba", "rgba(22,20,32,.95)", "rgba(38,35,58,.82)", "#dcd9f0"],
-      ["8", "Dracula Purple", "#181922", "rgba(189,147,249,.18)", "rgba(255,121,198,.10)", "rgba(34,36,48,.86)", "rgba(27,29,39,.72)", "rgba(189,147,249,.15)", "#8b92b2", "#f8f8f2", "#c4c8e0", "#bd93f9", "rgba(20,21,29,.95)", "rgba(40,42,54,.82)", "#e2e4f0"],
-      ["9", "Vercel Slate", "#09090b", "rgba(148,163,184,.16)", "rgba(100,116,139,.10)", "rgba(18,18,22,.88)", "rgba(13,13,16,.72)", "rgba(148,163,184,.15)", "#868691", "#f4f4f6", "#b8b8c4", "#94a3b8", "rgba(8,8,10,.96)", "rgba(24,24,29,.82)", "#d4d4de"],
-      ["10", "GitHub Primer Blue", "#0d1117", "rgba(88,166,255,.18)", "rgba(63,185,80,.09)", "rgba(22,27,34,.87)", "rgba(16,20,26,.72)", "rgba(88,166,255,.15)", "#8b949e", "#e6edf3", "#b1bac4", "#58a6ff", "rgba(10,13,18,.95)", "rgba(28,33,40,.82)", "#c9d1d9"],
-      ["11", "Catppuccin Peach", "#11111b", "rgba(250,179,135,.16)", "rgba(243,139,168,.10)", "rgba(30,30,46,.86)", "rgba(24,24,37,.72)", "rgba(250,179,135,.15)", "#9399b2", "#cdd6f4", "#bac2de", "#fab387", "rgba(15,15,24,.95)", "rgba(36,36,54,.82)", "#cdd6f4"],
-      ["12", "Gruvbox Warm", "#1d2021", "rgba(215,153,33,.17)", "rgba(214,93,14,.10)", "rgba(40,40,40,.87)", "rgba(32,32,32,.72)", "rgba(215,153,33,.15)", "#a89984", "#ebdbb2", "#d5c4a1", "#d79921", "rgba(24,26,27,.95)", "rgba(50,48,47,.82)", "#e2d2b0"],
-      ["13", "Rose Pine Foam", "#191724", "rgba(156,207,216,.17)", "rgba(49,116,143,.14)", "rgba(31,29,46,.86)", "rgba(25,23,36,.72)", "rgba(156,207,216,.15)", "#908caa", "#e0def4", "#c4c0e0", "#9ccfd8", "rgba(22,20,32,.95)", "rgba(38,35,58,.82)", "#dcd9f0"],
-      ["14", "One Dark Pro", "#1e222a", "rgba(97,175,239,.18)", "rgba(198,120,221,.10)", "rgba(33,37,43,.87)", "rgba(27,30,36,.72)", "rgba(97,175,239,.15)", "#8a919e", "#abb2bf", "#c2c8d4", "#61afef", "rgba(24,27,33,.95)", "rgba(40,44,52,.82)", "#c8ceda"],
-      ["15", "Everforest Green", "#1e2326", "rgba(167,192,128,.17)", "rgba(127,187,179,.10)", "rgba(39,46,51,.87)", "rgba(32,38,42,.72)", "rgba(167,192,128,.15)", "#859289", "#d3c6aa", "#b8ad96", "#a7c080", "rgba(24,28,31,.95)", "rgba(46,56,60,.82)", "#ccc0a6"],
-      ["16", "Stripe Purple", "#090b12", "rgba(139,92,246,.18)", "rgba(99,102,241,.11)", "rgba(17,20,33,.86)", "rgba(12,14,24,.70)", "rgba(139,92,246,.15)", "#878fa8", "#f0f2f8", "#b6bdd4", "#8b5cf6", "rgba(7,9,15,.95)", "rgba(22,26,43,.80)", "#cfd5e8"],
-      ["17", "Figma Coral", "#0c0d12", "rgba(224,108,117,.17)", "rgba(209,154,102,.10)", "rgba(22,24,31,.86)", "rgba(15,17,23,.70)", "rgba(224,108,117,.15)", "#8c92a4", "#f2f3f7", "#b9becf", "#e06c75", "rgba(9,10,14,.95)", "rgba(28,31,40,.80)", "#d2d6e4"],
-      ["18", "Solarized Dark Teal", "#071418", "rgba(42,161,152,.18)", "rgba(38,139,210,.10)", "rgba(12,30,36,.87)", "rgba(9,22,27,.72)", "rgba(42,161,152,.15)", "#7d989e", "#e6f1f2", "#afc6ca", "#2aa198", "rgba(6,16,20,.95)", "rgba(16,38,45,.82)", "#c7dcdf"],
-      ["19", "Warm Amber UI", "#0e0c08", "rgba(229,169,60,.17)", "rgba(217,119,6,.10)", "rgba(25,22,15,.86)", "rgba(18,15,10,.70)", "rgba(229,169,60,.15)", "#998f7a", "#f4f0e6", "#c7c0b0", "#e5a93c", "rgba(10,9,6,.95)", "rgba(32,28,19,.80)", "#dfd9cb"],
-      ["20", "Zinc Monolith", "#0a0b0e", "rgba(196,201,212,.16)", "rgba(138,148,166,.10)", "rgba(20,22,27,.87)", "rgba(14,16,20,.72)", "rgba(196,201,212,.15)", "#878f9e", "#f2f4f8", "#bcc2cf", "#c4c9d4", "rgba(8,9,12,.95)", "rgba(26,29,36,.82)", "#d6dce8"]
-    ];
-
-    var THEMES = PALETTES.map(function (p) {
-      var acc = p[11];
-      var isDefault = p[0] === "1";
-      return {
-        id: p[0],
-        name: p[1],
-        vars: {
-          "--bg": p[2],
-          "--bg-glow-1": p[3],
-          "--bg-glow-2": p[4],
-          "--panel": p[5],
-          "--panel-2": p[6],
-          "--line": p[7],
-          "--muted": p[8],
-          "--text": p[9],
-          "--text-soft": p[10],
-          "--accent": acc,
-          "--accent-bg": isDefault ? "rgba(255,210,26,.10)" : "color-mix(in srgb, " + acc + " 11%, transparent)",
-          "--accent-border": isDefault ? "rgba(255,210,26,.55)" : "color-mix(in srgb, " + acc + " 34%, transparent)",
-          "--accent-glow": isDefault ? "rgba(255,194,0,.23)" : "color-mix(in srgb, " + acc + " 14%, transparent)",
-          "--status-dot": "#63e6a5",
-          "--success": "#63e6a5",
-          "--fail": isDefault ? "#fb7185" : "#f4728e",
-          "--term-bg": p[12],
-          "--term-head": p[13],
-          "--term-body": "linear-gradient(145deg, " + p[6] + ", rgba(6,8,13,.96))",
-          "--term-text": p[14]
-        }
-      };
-    });
-
-    var THEME_MAP = {};
-    THEMES.forEach(function (t) { THEME_MAP[t.id] = t; });
-
-    if (themeSelect) {
-      THEMES.forEach(function (t) {
-        var opt = document.createElement("option");
-        opt.value = t.id;
-        opt.textContent = t.id + ". " + t.name;
-        themeSelect.appendChild(opt);
-      });
-    }
-
-    function applyTheme(themeId, persist) {
-      var theme = THEME_MAP[String(themeId)] || THEMES[0];
-      var style = document.documentElement.style;
-      Object.keys(theme.vars).forEach(function (k) { style.setProperty(k, theme.vars[k]); });
-      if (metaThemeColor) metaThemeColor.setAttribute("content", theme.vars["--bg"]);
-      if (themeSelect) themeSelect.value = theme.id;
-      window.wobkotTheme = Number(theme.id);
-      window.wobkotThemeName = theme.name;
-      if (persist !== false) {
-        try { localStorage.setItem(THEME_KEY, theme.id); } catch (e) {}
-      }
-    }
-
-    if (themeSelect) {
-      themeSelect.addEventListener("change", function () { applyTheme(this.value, true); });
-    }
-
-    try {
-      applyTheme(localStorage.getItem(THEME_KEY) || "1", false);
-    } catch (e) {
-      applyTheme("1", false);
-    }
-  })();
-  </script>
 
   <script>
   (function () {
@@ -1550,12 +1119,7 @@
     loadStats();
     try { setPayload(localStorage.getItem("wobkot_payload") || "goldhen", false); } catch (e) { setPayload("goldhen", false); }
 
-    var savedLang = typeof langApi.getSavedLang === "function" ? langApi.getSavedLang() : null;
-    if (savedLang) {
-      applyLang(savedLang);
-    } else {
-      renderStats();
-    }
+    applyLang("id");
   })();
   </script>
 
